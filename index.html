@@ -12,7 +12,6 @@
 
 <body>
     <header class="site-header" data-header>
-        <a class="wordmark" href="#top" aria-label="Emelia Sprott, back to top">ES</a>
         <nav class="site-nav" aria-label="Primary navigation">
             <a href="#work">Work</a>
             <a href="#about">About</a>
@@ -43,8 +42,9 @@
             <aside class="focus-card">
                 <p class="mini-label">TL;DR</p>
                 <p>
-                    Applied data scientist with a master's from UC Berkeley, experienced in taking complex projects from
-                    messy source data through to a clear, usable result.
+                    I'm a data scientist with a background in political economy and a master's in computational social
+                    science from UC Berkeley. I'm particularly good at working with complex data and enjoy building the
+                    tools that make it possible to ask better questions of that data.
                 </p>
                 <div class="focus-card__marks" aria-hidden="true">
                     <span class="mark mark--circle"></span>
@@ -70,20 +70,18 @@
 
             <article class="project project--rose">
                 <div class="project-copy">
-                    <h2>Institutional Networks in California Lawmaking</h2>
+                    <h2>Building a Research Infrastructure for California Lawmaking</h2>
                     <p>
-                        California lawmaking produces records across several systems that describe different pieces of
-                        the same process: bills, votes, committees, legislators, lobbying, and campaign finance. I built
-                        a 20-year relational database linking those records, then used the resulting network in a
-                        graph-based model of bill passage and institutional influence. The project asks whether
-                        relationships among legislators, organizations, money, and bills help explain why legislation
-                        moves through the process the way it does.
+                        California makes an enormous amount of information about its legislature publicly available, but
+                        much of it is difficult to work with in conjunction with other records. For my graduate
+                        capstone, I partnered with the California Research Bureau to bring more than two decades of
+                        legislative, lobbying, and campaign finance data into a single relational database. With that
+                        foundation, I could use language models to identify relationships between bills and graph neural
+                        networks to investigate the political and financial networks surrounding them. An important part
+                        of the project was working with CRB researchers to turn the data into a tool they could use to
+                        pursue their own research questions, which the team continued to use beyond the scope of my
+                        capstone.
                     </p>
-                    <ul class="project-tags" aria-label="Methods used">
-                        <li>Graph neural networks</li>
-                        <li>Relational data modeling</li>
-                        <li>Legislative analytics</li>
-                    </ul>
                     <a class="project-link" href="https://github.com/emeliasprott/Capstone"
                         aria-label="View Institutional Networks and Policy Diffusion">
                         View project <span aria-hidden="true">↗</span>
@@ -118,20 +116,14 @@
                 <div class="project-copy">
                     <h2>Housing and Economic Adjustment in the Bay Area</h2>
                     <p>
-                        The Bay Area has gone through several very different housing and economic shocks since 2008
-                        without a comparable amount of change in the housing stock itself. I combine mortgage, census,
-                        property, housing, and regional economic data to study how that relatively fixed stock is
-                        reallocated as purchasing power, financing conditions, household geography, and the position of
-                        existing homeowners change. The project follows the market from the housing crash through the
-                        2010s expansion, pandemic, and recent increase in mortgage rates, with particular attention to
-                        who can enter the market, who remains in place, and how decisions made in one period shape the
-                        market that exists in the next.
+                        How has the Bay Area's housing market accommodated such significant economic and demographic
+                        change with relatively little expansion in its housing stock? I brought together historical
+                        economic data, property records, census data, and nearly eight million mortgage application
+                        records to investigate this question. Rather than looking at housing affordability in isolation,
+                        I wanted to understand how successive economic shocks changed who could afford to buy a home in
+                        the region, what incentives existing homeowners had to move or stay, and how those decisions
+                        have shaped the market over time.
                     </p>
-                    <ul class="project-tags" aria-label="Methods used">
-                        <li>Housing markets</li>
-                        <li>Household finance</li>
-                        <li>Regional economics</li>
-                    </ul>
                     <a class="project-link" href="https://github.com/emeliasprott/bay_area_housing"
                         aria-label="View Economic Change Across Place">
                         View project <span aria-hidden="true">↗</span>
@@ -152,20 +144,13 @@
                 <div class="project-copy">
                     <h2>Twitter Suspensions and Misinformation</h2>
                     <p>
-                        In January 2021, Twitter removed a large number of accounts associated with misinformation over
-                        a six-day period, creating a useful distinction between accounts that were suspended and similar
-                        accounts that remained on the platform. I use the activity of those remaining accounts, along
-                        with external news and event data, to estimate how much misinformation the suspended accounts
-                        would likely have shared had they remained active. I then separate that directly removed
-                        activity from changes among the users who remained, allowing the analysis to distinguish the
-                        immediate effect of account removal from broader changes in misinformation sharing after the
-                        suspensions.
+                        When Twitter suspended a large number of accounts in January 2021, how much of the subsequent
+                        decline in misinformation came directly from removing those accounts, and how much reflected a
+                        change in the behavior of other users? To distinguish between the two, I used synthetic
+                        difference-in-differences, along with external news and event data to account for changes in the
+                        broader political environment, to estimate how much misinformation the suspended accounts would
+                        likely have shared had they remained active.
                     </p>
-                    <ul class="project-tags" aria-label="Methods used">
-                        <li>Synthetic difference-in-differences</li>
-                        <li>Causal inference</li>
-                        <li>Experiment design</li>
-                    </ul>
                     <a class="project-link" href="https://github.com/emeliasprott/twitter_misinformation"
                         aria-label="View Tracing Misinformation on Twitter">
                         View project <span aria-hidden="true">↗</span>
@@ -191,61 +176,60 @@
 
         <section class="about panel-section" id="about" data-section="About">
             <aside class="about-rail">
-                <div class="about-side-rail" aria-hidden="true">
-                    <span class="rail-ring"></span>
-                    <span class="rail-diamond"></span>
-                    <span class="rail-plus"></span>
-                </div>
+                <span class="geo-shape shape--asterisk about-rail-asterisk" aria-hidden="true"><span></span></span>
+                <section class="about-rail-section">
+                    <h3 class="mini-label">Education</h3>
+                    <ul class="about-rail-list">
+                        <li class="highlight">UC Berkeley</li>
+                        <li>Master of Computational Social Science</li>
+                        <li>B.A. in Political Economy, Minor in Data Science</li>
+                    </ul>
+                </section>
 
-                <div class="about-rail-content">
-                    <section class="about-rail-section">
-                        <p class="mini-label">Education</p>
-                        <p class="institution">UC Berkeley</p>
-
-                        <div class="degree-list">
-                            <p class="degree">
-                                <span class="degree-title">Master of Computational Social Science</span>
-                            </p>
-
-                            <p class="degree">
-                                <span class="degree-title">B.A. in Political Economy</span>
-                                <span class="degree-detail">Minor in Data Science</span>
-                            </p>
-                        </div>
-                    </section>
-
-                    <section class="about-rail-section">
-                        <p class="mini-label">Research &amp; Technical Practice</p>
-
-                        <ul class="practice-list">
-                            <li>Research design · Causal inference</li>
-                            <li>Natural language processing · Network analysis</li>
-                            <li>Graph modeling · Data engineering · Visualization</li>
-                            <li class="practice-tools">Python · R · SQL</li>
+                <section class="about-rail-section about-rail-section--columns">
+                    <div class="about-rail-column">
+                        <h3 class="mini-label">Technical & Analytical Skills</h3>
+                        <ul class="about-rail-list">
+                            <li>Data cleaning and integration</li>
+                            <li>Database design</li>
+                            <li>Data pipeline development</li>
+                            <li>Statistical modeling</li>
+                            <li>Machine learning</li>
+                            <li>Natural language processing</li>
+                            <li>Network analysis</li>
+                            <li>Causal inference</li>
+                            <li>Research Design</li>
+                            <li>Data visualization</li>
                         </ul>
-                    </section>
-                </div>
+                    </div>
+
+                    <div class="about-rail-column">
+                        <h3 class="mini-label">Languages & Software</h3>
+                        <ul class="about-rail-list">
+                            <li>Python, R, SQL</li>
+                            <li>Git, Docker</li>
+                            <li>Excel, Power BI</li>
+                        </ul>
+                    </div>
+                </section>
             </aside>
 
             <div class="about-copy">
-                <p class="about-lead">
-                    Understanding the whole system.
+                <p class="about-lead">About Me</p>
+                <p>
+                    Much of my interest in data stems from my background in political economy. I'm interested in how
+                    people and institutions make decisions, what influences those decisions, and how their effects play
+                    out over time. That background also shapes how I approach a dataset. I like to understand why the
+                    information exists in the first place, what it captures, and what might be missing from it.
                 </p>
                 <p>
-                    In my opinion, data makes more sense when understood within in terms of the system that generated
-                    it. Data science provides the technical foundation for my work, and political
-                    economy shapes how I frame questions and interpret evidence.
+                    Some of my favorite parts of a project actually happen well before the analysis. I enjoy figuring
+                    out how seemingly disparate pieces of information fit together, and I've found that I particularly
+                    enjoy building things that allow other people to explore the data and pursue questions of their own.
                 </p>
                 <p>
-                    I pay close attention to the
-                    relationships and incentives behind a dataset, then use that context to build analysis that is both
-                    methodologically sound and practically useful. I am most drawn to work where the difficult part is
-                    not only technical execution, but deciding what question to ask and what the available evidence can
-                    reasonably support.
-                </p>
-                <p>
-                    When I'm not looking for work, you can find me taking a year to make a quilt, falling asleep a few
-                    pages into a book, or being bossed around by a chihuahua named Garfunkel.
+                    Away from my computer, you can find me taking a year to make a quilt, falling asleep a few pages
+                    into a book, or being bossed around by a chihuahua named Garfunkel.
                 </p>
             </div>
         </section>
@@ -256,10 +240,21 @@
             </div>
 
             <div class="contact-grid" aria-label="Contact links">
-                <a href="mailto:emelia@berkeley.edu" class="contact-cell contact-cell--wide">
+                <div class="contact-cell contact-cell--wide">
                     <span>Email</span>
-                    <strong>emelia@berkeley.edu</strong>
-                    <i aria-hidden="true">↗</i>
+                    <a class="contact-email" href="mailto:emelia@berkeley.edu">emelia@berkeley.edu</a>
+                    <button class="copy-email" type="button" aria-label="Copy email address" title="Copy email address" data-copy-email>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <rect x="8" y="8" width="12" height="12" rx="2" />
+                            <path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1" />
+                        </svg>
+                    </button>
+                    <span class="copy-status" role="status" data-copy-status></span>
+                </div>
+                <a href="Emelia_Sprott_Resume.pdf" download class="contact-cell contact-cell--resume">
+                    <span>Résumé</span>
+                    <small>Download PDF</small>
+                    <i aria-hidden="true">↓</i>
                 </a>
                 <a href="https://www.linkedin.com/in/emeliasprott" class="contact-cell">
                     <span>LinkedIn</span>
@@ -279,7 +274,6 @@
             </div>
 
             <footer class="footer">
-                <span>© <span data-year></span> Emelia Sprott</span>
                 <a href="#top">Back to top ↑</a>
             </footer>
         </section>

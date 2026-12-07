@@ -71,7 +71,7 @@ const strayPieces = [
   [70, 21, "half", 7, 24, 18],
 ];
 
-let resizeTimer;
+let illustrationFrame;
 
 function seededRandom(seed) {
   const x = Math.sin(seed * 999.91) * 43758.5453;
@@ -181,6 +181,11 @@ function buildLoosePieces() {
 }
 
 function buildIllustration() {
+  const stageBounds = stage.getBoundingClientRect();
+  const gridBounds = sortGrid.getBoundingClientRect();
+  if (stageBounds.width <= 0 || stageBounds.height <= 0 ||
+      gridBounds.width <= 0 || gridBounds.height <= 0) return;
+
   buildGrid();
   buildLoosePieces();
 }
@@ -193,15 +198,67 @@ function updateScrollState() {
   progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
 }
 
-function handleResize() {
-  window.clearTimeout(resizeTimer);
-  resizeTimer = window.setTimeout(buildIllustration, 120);
+function scheduleIllustration() {
+  window.cancelAnimationFrame(illustrationFrame);
+  illustrationFrame = window.requestAnimationFrame(buildIllustration);
 }
 
 window.addEventListener("scroll", updateScrollState, { passive: true });
-window.addEventListener("resize", handleResize);
+window.addEventListener("resize", scheduleIllustration);
+window.addEventListener("load", scheduleIllustration, { once: true });
+window.addEventListener("pageshow", scheduleIllustration);
 
-yearNode.textContent = new Date().getFullYear();
+if (yearNode) yearNode.textContent = new Date().getFullYear();
 
-buildIllustration();
+scheduleIllustration();
 updateScrollState();
+
+// Rebuild when layout becomes measurable, even without a window resize.
+if (typeof ResizeObserver !== "undefined") {
+  const illustrationObserver = new ResizeObserver(scheduleIllustration);
+  illustrationObserver.observe(stage);
+  illustrationObserver.observe(sortGrid);
+}
+
+if (document.fonts) {
+  document.fonts.ready.then(scheduleIllustration);
+}
+
+// Project sizing must not block the sorting illustration from initializing.
+if (typeof ResizeObserver !== "undefined") {
+  const projectCopyObserver = new ResizeObserver((entries) => {
+    entries.forEach(({ target, contentRect }) => {
+      target
+        .closest(".project")
+        .style.setProperty(
+          "--project-visual-size",
+          `${contentRect.height * 0.92}px`,
+        );
+    });
+  });
+
+  document.querySelectorAll(".project-copy").forEach((copy) => {
+    projectCopyObserver.observe(copy);
+  });
+}
+
+const copyEmailButton = document.querySelector("[data-copy-email]");
+const copyStatus = document.querySelector("[data-copy-status]");
+let copyStatusTimeout;
+
+copyEmailButton?.addEventListener("click", async () => {
+  clearTimeout(copyStatusTimeout);
+  try {
+    await navigator.clipboard.writeText(
+      document.querySelector(".contact-email").textContent.trim(),
+    );
+    copyStatus.textContent = "Copied!";
+    copyEmailButton.classList.add("is-copied");
+  } catch {
+    copyStatus.textContent = "Select the address to copy.";
+  }
+  copyStatusTimeout = setTimeout(() => {
+    copyStatus.textContent = "";
+    copyEmailButton.classList.remove("is-copied");
+  }, 3000);
+});
